@@ -222,3 +222,125 @@ Merge commit	|  Joins development histories
 Rebase	Replays |  commits onto another base
 Squash merge	|  Combines changes into one commit
 Merge conflict	|  Git cannot automatically reconcile some changes
+
+# Module 7: Merge Conflicts
+
+## What is a merge conflict?
+A merge conflict occurs when Git cannot automatically reconcile changes made in different development histories.
+
+Imagine two developers working on the same project:
+- Developer A modifies a particular section of a file on feature-login.
+- Developer B modifies that same section differently on main.
+- Git attempts to combine their work.
+If Git cannot determine how to combine the changes safely, it reports a merge conflict.
+
+**Important:** A merge conflict does not mean your repository is corrupted. It simply means Git needs human guidance to decide how the changes should be combined.
+
+## Common causes of merge conflicts
+There are several situations that can produce conflicts.
+### A. Same-line modifications
+Two developers modify the same line differently.
+
+For example:
+- Developer A changes a configuration value to production.
+- Developer B changes that same value to testing.
+Git cannot automatically determine which value should be retained.
+
+### Overlapping changes
+Developers modify different lines, but their changes overlap in a way Git cannot safely reconcile.
+
+### File deletion and modification
+One developer deletes a file while another modifies that same file.
+
+Git cannot automatically assume whether the file should remain deleted or be restored with the modifications.
+
+### Rename conflicts
+Two developers independently rename the same file differently, or one renames a file while another modifies or renames it in a conflicting way.
+
+## Types of merge conflicts
+Conflict type	|  Explanation
+Content conflict	|  Incompatible changes to file contents
+Modify/delete conflict	|  One branch modifies a file while another deletes it
+Rename conflict	|  Conflicting file renames
+Add/add conflict	|  Both branches independently add files at the same path
+File/directory conflict	|  One branch creates a file where another creates a directory, or vice versa
+
+These distinctions are useful when interpreting Git conflict reports.
+
+## Understanding conflict markers
+When Git encounters a content conflict, it can mark the conflicting section in the affected file.
+
+The markers help identify the competing changes.
+
+Conceptually:
+```python
+<<<<<<< HEAD
+Change from the current branch
+=======
+Change from the incoming branch
+>>>>>>> feature-branch
+```
+What each marker means:
+Marker	|  Meaning
+<<<<<<< HEAD	|  Beginning of the current branch's conflicting section
+=======	|  Separates the two competing versions
+>>>>>>> feature-branch	|  End of the incoming branch's conflicting section
+
+These markers are temporary indicators of unresolved content. They are not part of the intended final application code.
+
+**Assessment trap:** ======= is the separator between competing changes, not a marker indicating that the merge has succeeded.
+
+## How Git conflict resolution works
+The general resolution process involves:
+1. Identifying the conflicting files.
+2. Examining the competing changes.
+3. Understanding the intended final result.
+4. Choosing one version, combining both, or creating a different appropriate result.
+5. Marking the conflict as resolved.
+6. Completing the merge or integration operation.
+An important distinction:
+
+Resolving a conflict is not necessarily choosing one developer's work over another's. Sometimes both changes are valid and should be combined.
+
+## Who resolves merge conflicts?
+Git does not make business or design decisions about which change is correct.
+
+The developer or team must determine the appropriate final result.
+
+For example, suppose:
+- One developer changes a product's tax calculation.
+- Another changes its discount calculation.
+Even if both changes appear technically compatible, the team must verify that their combined behavior is correct.
+
+This is why code review and communication are important in collaborative development.
+
+## Merge conflicts vs merge failures
+These concepts are related but not identical.
+Merge conflict	|  Merge failure
+Git cannot automatically reconcile particular changes	|  A merge operation cannot complete
+Often requires human resolution	|  May have different causes
+Can occur even when both branches are valid	|  Could result from conflicts or other problems
+
+For example, a merge may fail because of unresolved conflicts, but not every failed merge is necessarily caused by a content conflict.
+
+## Preventing unnecessary conflicts
+Although conflicts are sometimes unavoidable, development teams can reduce their frequency.
+
+Useful practices include:
+- Communicating before modifying shared files.
+- Keeping branches reasonably short-lived.
+- Frequently integrating changes from the main development branch.
+- Dividing work clearly among team members.
+- Reviewing changes before merging.
+- Avoiding unnecessary modifications to shared files.
+**Important:** Frequent integration can reduce the likelihood of large, complicated conflicts, but it cannot guarantee conflict-free merges.
+
+## Important assessment distinctions
+Question	Correct understanding
+Does a conflict mean Git is broken?	No
+Does Git always choose the correct change?	No
+Can both developers' changes be retained?	Yes
+Does deleting a file while another branch modifies it cause a conflict?	It can
+Are conflict markers permanent Git syntax?	No
+Does resolving a conflict automatically mean the merge is complete?	Not necessarily
+Can conflicts happen during rebasing?	Yes
