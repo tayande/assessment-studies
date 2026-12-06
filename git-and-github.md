@@ -99,3 +99,126 @@ Tags are commonly used for releases.	| True
 Git history must be linear.	| False
 A branch normally advances when a commit is made on it.	| True
 
+# Module 6: Branching and merging
+## What is branching?
+Branching is the process of creating separate development lines within a Git repository.
+
+Imagine you're developing an application. You have a stable version on main, but you want to introduce three new features:
+- User authentication.
+- A payment system.
+- A search feature.
+You can create separate branches for each feature.
+Each developer can work on a separate branch without immediately changing the main development line.
+**Why is branching important?**
+1. Isolation: Changes can be developed separately.
+2. Parallel development: Multiple developers can work simultaneously.
+3. Experimentation: Developers can test ideas without directly affecting the main branch.
+4. Stability: The main branch can remain stable while new features are developed.
+5. Collaboration: Teams can review changes before integrating them.
+
+**Important:** Branching does not automatically create a backup or protect against every mistake. It provides separation between development histories.
+
+## What is merging?
+Merging is the process of combining changes from different branches into a shared development history.
+
+For example:
+- Developer A works on feature-login.
+- Developer B works on feature-search.
+- Both features are eventually integrated into main.
+Git provides different strategies for accomplishing this.
+
+The two fundamental merge strategies you should understand are:
+1. Fast-forward merge.
+2. Three-way merge.
+
+## Fast-forward merge
+A fast-forward merge happens when the branch being merged can be incorporated simply by moving the target branch pointer forward.
+
+This is possible when the target branch has not developed additional commits since the feature branch split from it.
+
+### Key characteristics
+- The target branch has no new independent commits to reconcile.
+- Git moves its pointer forward.
+- No merge commit is necessary.
+- The existing commit history remains linear.
+**Assessment point:** A fast-forward merge does not create a new commit.
+
+## Three-way merge
+A three-way merge happens when both branches have developed independently after they separated.
+
+Git examines three important points:
+1. The common ancestor (merge base).
+2. The latest commit on the target branch.
+3. The latest commit on the branch being merged.
+The common ancestor is the most recent shared commit in their history.
+
+### Key characteristics
+- Both branches have independent changes.
+- Git uses the common ancestor to determine what changed.
+- Git combines the changes where possible.
+- A merge commit is normally created.
+- The merge commit typically has two parents.
+**Assessment point:** A normal three-way merge creates a merge commit with two parent commits.
+
+## Understanding the merge base
+The merge base is the best common ancestor Git identifies between two branches.
+
+Why does it matter?
+
+Git needs to understand what the branches shared before they developed independently. This helps it distinguish existing content from new changes.
+
+Without considering their common history, combining branches would be much more difficult.
+
+Remember:
+- Merge base = common historical starting point.
+- Merge commit = new commit that joins development histories.
+They are not the same thing.
+
+## Git merge vs Git rebase
+This is an especially important MCQ topic.
+
+Both merge and rebase integrate changes from different development lines, but they do so differently.
+Git merge	| Git rebase
+Combines branch histories	| Replays commits onto a new base
+Preserves existing commit identities	| Creates new commit identities for replayed commits
+Can create a merge commit	| Usually creates a more linear history
+Preserves the original branching structure	| Rewrites the affected branch's history
+
+### Important rebase concept
+Rebase does not simply move existing commits.
+
+It replays changes and creates new commits with different identities.
+
+This matters because commit identity depends on its content and metadata, including its parent reference.
+
+**Important caution:** Rewriting commits that other developers already depend on can cause collaboration problems. Rebasing shared public history should be handled carefully.
+
+## Other merging concepts
+### Merge commit
+A merge commit is a commit that joins two or more lines of development.
+
+It commonly has two parents in a normal two-branch merge.
+
+### Squash merge
+A squash merge combines the changes from a branch into one consolidated commit on the target branch.
+
+It keeps the target branch's history simpler, but does not preserve the feature branch's individual commits as separate commits on that branch's history.
+
+### Conflict during merging
+Sometimes Git cannot automatically combine changes because the branches contain incompatible modifications.
+
+This is called a merge conflict.
+
+We will study this in detail in Module 7.
+
+## Key assessment distinctions
+Term	|  What to remember
+Branching	|  Separate lines of development
+Merging	|  Combining development histories
+Fast-forward	|  Moves a branch pointer forward
+Three-way merge	|  Uses a common ancestor and both branch tips
+Merge base	|  Common ancestor
+Merge commit	|  Joins development histories
+Rebase	Replays |  commits onto another base
+Squash merge	|  Combines changes into one commit
+Merge conflict	|  Git cannot automatically reconcile some changes
